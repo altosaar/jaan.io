@@ -34,51 +34,18 @@ import type { SvgComponent } from "astro/types";
 // src/components/IndexMark.astro sets on the box is inherited by every polygon,
 // path and rect in it.
 import MicroliteIcon from "../assets/projects/microlite.svg";
-// One frame of the clock that site IS, held still.
+// The same drawing as notonspotify.jaan.io's favicon, in one colour: `tria`, the
+// triangular face among the clocks that site deals its tracks, redrawn on a
+// 16x16 pixel grid. The favicon's hot pink drop shadow is the page's own colour
+// here at under half strength, so the mark still follows the theme and lights
+// with the row.
 //
-// notonspotify.jaan.io deals every track a different clock face, from the forty
-// mirrored from clocks.dev (public domain — see that repo's README). This is
-// `tria`, the plainest of the sixteen it actually uses: three sides of a
-// triangle, each filled from its own corner — one for the hour, one for the
-// minute, one for the second. A still frame is the honest mark for it, because
-// a still frame is what a clock looks like at any instant; the site's own
-// arrangement, where the "hour" is your place in the playlist and the minutes
-// and seconds are the running track, is the sentence beside it, not the
-// drawing.
-//
-// REDRAWN RATHER THAN EXPORTED, and the weights are not the face's own. Its
-// unfilled sides are a 0.42-unit hairline, which lands under a third of a pixel
-// in a 3.25rem box and simply is not there; the three filled runs are lifted
-// with it so the hierarchy between them survives the same shrinking. The
-// geometry — the corners, and how far along each side its own run reaches — is
-// carried over exactly.
-//
-// TWO PAINT ATTRIBUTES IT CANNOT DO WITHOUT, unlike the icon above:
-//
-//   • `fill="none"` on the root. This drawing is strokes, and the triangle is a
-//     CLOSED path; the `fill: currentColor` IndexMark sets on the box would
-//     otherwise inherit straight into it and flood the mark into a solid
-//     wedge. (A presentation attribute loses to a CSS rule but beats an
-//     INHERITED value, which is what that fill is by the time it arrives here.)
-//   • `stroke="currentColor"`, for the opposite reason: `stroke` starts at
-//     `none`, so there is nothing up the tree to inherit and the box's colour
-//     never reaches a stroked shape by itself. With it named once on the root
-//     it inherits to every path, and the mark follows the theme and lights with
-//     the row like the others.
-//
-// AND A FIRST PATH THAT DRAWS NOTHING, which is what makes the mark hoverable.
-// IndexMark hands its shapes `pointer-events: visiblePainted` — a pointer
-// counts as over a shape only where that shape is actually PAINTED — and every
-// shape here is a stroke one to four units wide, which at this size is one to
-// three pixels. The row lights from a hover on its mark, and the target was
-// four hairlines: the pointer sat inside the triangle, on the drawing as far as
-// anyone reading the page is concerned, and nothing happened. So the triangle
-// is repeated once as a shape that paints nothing at all (`stroke="none"`, and
-// `fill` is already `none` from the root) carrying `pointer-events: fill` —
-// SVG's own way of saying the INTERIOR is a target whatever the fill is set to.
-// The hover target becomes the silhouette of the drawing, which is what it
-// looked like all along. Inline `style` rather than an attribute, because a
-// presentation attribute loses to IndexMark's rule and this has to win it.
+// Its FIRST PATH DRAWS NOTHING. IndexMark counts a pointer as over a shape only
+// where that shape is painted, which would leave the hole in the triangle dead.
+// That path is the whole silhouette, unpainted, with `pointer-events: fill` to
+// make the interior a target too. Inline `style` rather than an attribute,
+// because a presentation attribute loses to IndexMark's rule and this has to
+// win it.
 import NotOnSpotifyIcon from "../assets/projects/notonspotify.svg";
 // The Trash Club raccoon — and the ONE MARK ON THIS PAGE THAT IS NOT AN SVG.
 //
