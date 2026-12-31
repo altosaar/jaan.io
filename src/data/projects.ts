@@ -81,6 +81,11 @@ import LoiteringIcon from "../assets/projects/loitering.svg";
 // CC BY 3.0) in one colour: currentColor strokes, plus an unpainted page
 // silhouette as the hover target, as in notonspotify.svg.
 import LongformIcon from "../assets/projects/longform-adaptations.svg";
+// cardiacbeats.jaan.io's favicon in one colour, from the same cells its
+// icons.mjs draws: the pixel heart and the glint over its shoulder in the
+// page's colour, the favicon's red drop shadow at under half strength, as in
+// notonspotify.svg. The heart is solid, so it needs no unpainted hover target.
+import CardiacBeatsIcon from "../assets/projects/cardiacbeats.svg";
 
 export interface Project {
   /**
@@ -143,6 +148,12 @@ export const PROJECTS: Project[] = [
     description:
       "Films and TV series adapted from newspaper and magazine journalism, each linked to its source article.",
     icon: LongformIcon,
+  },
+  {
+    href: "https://cardiacbeats.jaan.io/",
+    title: "Cardiac Beats",
+    description: "Music generated based on your heart rate and gestures.",
+    icon: CardiacBeatsIcon,
   },
   {
     href: "https://loiteringnyc.jaan.io/",
